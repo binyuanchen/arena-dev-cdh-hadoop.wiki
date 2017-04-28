@@ -1,8 +1,3 @@
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
-
 <style>
 table{
     border-collapse: collapse;
@@ -453,16 +448,11 @@ Part 3: pick a cluster config and deploy Hadoop cluster
 
 Arena-dev-cdh-hadoop provides deploy scripts to create a three-node CDH Hadoop clusters with different configurations. The cluster configurations are specified in config files. Here is a summary of how the cluster will be configured per config file. All config files are under \<ARENA-SRC-ROOT\>/deploy/ directory.
 
-
-|----------------+----------------------------------+-----------------|
 |  Scenario/Config   |  Cluster Spec                    | to deploy,      |
-|:---------------:|:---------------------------------|:----------------|
+|-----------------|----------------------------------|-----------------|
 | config_1.json  |Simple AuthN,<br>Zookeeper,<br>HDFS (NN, SN, DN),<br> HBASE(MASTER, RS) | [Follow](#Step31S1)      |
-|----------------+----------------------------------+-----------------|
 | config_2.json  |Simple AuthN,<br>Zookeeper,<br>HDFS(NN, DN, JN, HA/Nameservice),<br>* Nameservice id: nameservice1<br>* namenode1: active on cmc1<br>* namenode2: standby on cmc2<br>HBASE(Master, RS),<br>Pig,<br>MR1 (mapreduce 0.20),<br>* JobTracler HA, and two FCs | [Follow](#Step31S2)    |
-|----------------+----------------------------------+-----------------|
 | config_3.json  |Simple AuthN,<br>Zookeeper,<br>HDFS(NN, DN, JN, HA/Nameservice),<br>* Nameservice id: nameservice1<br>* namenode1: active on cmc1<br>* namenode2: standby on cmc2<br>HBASE(Master, RS),<br>Pig,<br>MR1 (mapreduce 0.20),<br>* JobTracler HA, and two FCs <br>Yarn,<br>Spark |  [Follow](#Step31S3)   |
-|----------------+----------------------------------+-----------------|
 
 <a name="Step31">Step 3.1</a> deploy cluster using deployer, depending on which config you pick
 ====
