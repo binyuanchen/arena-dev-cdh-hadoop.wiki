@@ -1,16 +1,3 @@
-<style>
-table{
-    border-collapse: collapse;
-    border-spacing: 1;
-    border:2px solid #000000;
-}
-th{
-    border:2px solid #000000;
-}
-td{
-    border:1px solid #000000;
-}
-</style>
 
 Initiative
 ---
