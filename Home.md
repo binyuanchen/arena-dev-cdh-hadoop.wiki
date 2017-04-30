@@ -573,7 +573,7 @@ http://cmc1.net1:7180/cmf/login
 
 If above steps are completed without issues, you should see the admin UI similar to this (assuming you are deploying with config_3.json):
 
-![CM Admin UI]({{ site.url }}/images/cmui.png)
+![cmui_config_3](https://github.com/binyuanchen/binyuanchen.github.io/blob/master/images/cmui.png)
 
 At this point, your deployment is done and your have the cluster.
 
