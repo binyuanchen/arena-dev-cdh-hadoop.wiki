@@ -227,7 +227,7 @@ http://192.168.99.100:8500/ui/#/dc1/nodes/consul
 ```
 See an example of the UI results with 3 connected hosts below,
 
-![Consul UI showing connected hosts]({{ site.url }}/images/consul_ui_1.png)
+![consul_ui_connected_hosts](https://github.com/binyuanchen/binyuanchen.github.io/blob/master/images/consul_ui_1.png)
 
 <a name="Step17">Step 1.7</a>
 ====
