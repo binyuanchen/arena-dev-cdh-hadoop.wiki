@@ -82,24 +82,24 @@ docker-machine ip mgr3
 ====
 
 In tab mh-keystore, execute,
-{% highlight bash %}
+```bash
 eval $(docker-machine env mh-keystore)
-{% endhighlight %}
+```
 
 In tab mgr1, execute,
-{% highlight bash %}
+```bash
 eval $(docker-machine env mgr1)
-{% endhighlight %}
+```
 
 In tab mgr2, execute,
-{% highlight bash %}
+```bash
 eval $(docker-machine env mgr2)
-{% endhighlight %}
+```
 
 In tab mgr3, execute,
-{% highlight bash %}
+```bash
 eval $(docker-machine env mgr3)
-{% endhighlight %}
+```
 
 <a name="Step14">Step 1.4</a>
 ====
