@@ -23,7 +23,7 @@ System and Software Requirements
 
 * 120GB+ disk space (other than your regular usage)
 * Python 2.7+
-* docker engine and docker-machine (for example, you can install ['Docker For Mac'](https://docs.docker.com/docker-for-mac/) or ['Docker for Ubuntu'] (https://docs.docker.com/engine/installation/linux/ubuntu/))
+* docker engine and docker-machine (for example, you can install ['Docker For Mac'](https://docs.docker.com/docker-for-mac/) or ['Docker for Ubuntu'](https://docs.docker.com/engine/installation/linux/ubuntu/))
 * virtualbox (See https://www.virtualbox.org/wiki/Downloads for downloading for OSX or Linux hosts)
 * install pip on you Mac if you do not have it: __sudo easy_install pip__
 * install [paramiko](http://www.paramiko.org/installing.html): __pip install paramiko --user__ (the --user option is only if you want to install paramiko for your current user)
