@@ -6,7 +6,7 @@ This blog is for developers who work on application code that accesses CDH Hadoo
 
 Some highlight of such a cluster,
 
-* it runs on your local Mac,
+* it runs on your local Mac or Linux (Ubuntu),
 * it is a cluster with more than one node, all nodes are running as docker containers,
 * if you screw the cluster, you can quickly setup a new one using deployer script (python),
 * the cluster is generic enough in the sense that once you verified your application code works well with the cluster, it doesn't take much effort to make it work with your production cluster,
@@ -16,15 +16,15 @@ With such a cluster, you no longer worry about confusions caused when your appli
 
 System and Software Requirements
 ------------------------------
-* Mac OS X (Yosemite and above)
+* Mac OS X (Yosemite and above) or Linux (Ubuntu 14.04 and above)
 * 20GB+ memory (other than your regular usage)
 
 > Tips: I managed to create a three-node cluster with 12GB memory. But for any practical use, I recommend to have at lease 20GB memory dedicated for creating a three-node cluster.
 
 * 120GB+ disk space (other than your regular usage)
 * Python 2.7+
-* docker engine and docker-machine (for example, you can install ['Docker For Mac'](https://docs.docker.com/docker-for-mac/))
-* virtualbox (See https://www.virtualbox.org/wiki/Downloads for downloading for OSX hosts)
+* docker engine and docker-machine (for example, you can install ['Docker For Mac'](https://docs.docker.com/docker-for-mac/) or ['Docker for Ubuntu'] (https://docs.docker.com/engine/installation/linux/ubuntu/))
+* virtualbox (See https://www.virtualbox.org/wiki/Downloads for downloading for OSX or Linux hosts)
 * install pip on you Mac if you do not have it: __sudo easy_install pip__
 * install [paramiko](http://www.paramiko.org/installing.html): __pip install paramiko --user__ (the --user option is only if you want to install paramiko for your current user)
 * `git clone https://github.com/binyuanchen/arena-dev-cdh-hadoop.git` (later we will refer to the absolute path to the root directory of this cloned project as \<ARENA-SRC-ROOT\>)
