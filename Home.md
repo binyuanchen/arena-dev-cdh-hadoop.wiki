@@ -41,7 +41,7 @@ open a terminal window and create 4 tabs in it and name the tabs as __mh-keystor
 
 An illustration of the four tabs is,
 
-https://github.com/binyuanchen/binyuanchen.github.io/blob/master/images/fourtabs.png
+![fourtabs](https://github.com/binyuanchen/binyuanchen.github.io/blob/master/images/fourtabs.png)
 
 <a name="Step12">Step 1.2</a>
 ====
