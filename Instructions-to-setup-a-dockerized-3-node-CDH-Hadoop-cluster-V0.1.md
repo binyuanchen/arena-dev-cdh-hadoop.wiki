@@ -25,7 +25,8 @@ System and Software Requirements
 * Python 2.7+
 * docker engine and docker-machine (for example, you can install ['Docker For Mac'](https://docs.docker.com/docker-for-mac/) or ['Docker for Ubuntu'](https://docs.docker.com/engine/installation/linux/ubuntu/))
 * virtualbox (See https://www.virtualbox.org/wiki/Downloads for downloading for OSX or Linux hosts)
-* install pip on you Mac if you do not have it: __sudo easy_install pip__
+* install python 'easy_install'(http://peak.telecommunity.com/DevCenter/EasyInstall#installing-easy-install) on your local
+* install 'pip'(https://pip.pypa.io/en/stable/installing/) for your Mac or Linux or __sudo easy_install pip__
 * install [paramiko](http://www.paramiko.org/installing.html): __pip install paramiko --user__ (the --user option is only if you want to install paramiko for your current user)
 * `git clone https://github.com/binyuanchen/arena-dev-cdh-hadoop.git` (later we will refer to the absolute path to the root directory of this cloned project as \<ARENA-SRC-ROOT\>)
 
