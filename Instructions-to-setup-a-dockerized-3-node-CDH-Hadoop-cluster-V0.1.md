@@ -593,7 +593,7 @@ docker exec -it cmc1 bash
 , then execute,
 
 ```bash
-chmod 777 -R /data/
+chmod 755 -R /data/
 ```
 
 Do the same for mgr2 and mgr3.
