@@ -1,3 +1,8 @@
+This is the V0.2 documentation for arena-dev-cdh-hadoop, it uses V0.2 release of docker images and deployer.
+
+Summary of major changes in V0.2
+---
+* haveged is removed from cmserver and cmagents, this is due to 2 reasons: (1) the --privileged settings when creating the cmserver and cmagent containers is not very nice to users who have little control on granting linux kernel capabilities to containers.
 
 Initiative
 ---
