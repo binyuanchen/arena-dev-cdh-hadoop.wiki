@@ -6,6 +6,8 @@ Major changes in V0.2
 ---
 * Externalizing haveged: haveged is removed from cmserver and cmagents, this is due to 2 reasons, (1) the --privileged settings when creating the cmserver and cmagent containers is not a nice option to users who have little control on granting linux kernel [capabilities](https://docs.docker.com/engine/security/security/#linux-kernel-capabilities) to containers. Running haveged as part of the cmserver and cmagent containers is one of the major factors that causes the --privileged requirements. In V0.2, we removed the haveged service from inside the cmserver and cmagent containers and run it outside (on the same host) using the [harbur/docker-haveged](https://github.com/harbur/docker-haveged) container. This change, together with some other changes, allow us to run cmserver and cmagent containers without --privileged for non-kerberos-protected cluster. (2) in real cases, the haveged service (internally running in cmserver/cmagent, or externally running on the same host) is normally not a concern at all.
 * MacOS, Ubuntu and Centos
+* opt-in Kerberos
+* Java client examples for HBase, Pig and Spark. These examples demonstrates minimal way of configuring your Java client applications to access different services of Hadoop cluster. See [blog](https://binyuanchen.github.io/posts/update/2017/04/01/introduction-to-arena-dev-cdh-hadoop.html).
 
 Initiative
 ---
