@@ -2,16 +2,15 @@ This is the V0.2 documentation for arena-dev-cdh-hadoop, it uses V0.2 release of
 
 [TODO] list V0.2 images locations
 
-Major changes in V0.2
----
+### Major changes in V0.2
+
 * Kerberos protected cluster: in V0.2, I added new deployer options that creates and runs the CDH Hadoop cluster in Kerberos mode, optionally.
 * Java client examples for HBase, Pig and Spark. These examples demonstrates minimal way of configuring your Java client applications to access different services of Hadoop cluster. See [blog](https://binyuanchen.github.io/posts/update/2017/04/01/introduction-to-arena-dev-cdh-hadoop.html).
 * Removed the --privileged requirement for creating cmserver and cmagent containers, for non-kerberos-protected CDH Hadoop cluster. This is mostly due to the following effort.
 * haveged is 'externalized': this means haveged no longer runs as a service inside cmserver and cmagent containers, but runs outside (though still on the same host) as an individual [harbur/docker-haveged](https://github.com/harbur/docker-haveged) container. There are 2 reasons behind this, (1) the --privileged requirement for creating containers is not a nice ask to users who have little control on granting linux kernel [capabilities](https://docs.docker.com/engine/security/security/#linux-kernel-capabilities) to containers. Running haveged as part of containers is one of the major factors that causes the --privileged requirements. This change, together with some other changes, allow us to run cmserver and cmagent containers without --privileged for non-kerberos-protected cluster. (2) the haveged service (externalized one or not) is normally not a concern for us to deploy the cmserver and cmagent containers. Why? haveged is a way to keep the system entropy level high, just like rngd4, it is useful for running containers on fresh deployed docker-machine host (such as with Virtualbox) because such host started with low entropy. But when the cmserver and cmagent containers are deployed to real cloud service provider, the entropy is normally provided already by some hardware RNG service.
 
 
-Initiative
----
+### Initiative
 
 This blog is for developers who work on application code that accesses CDH Hadoop system. Here we talk about how to create a three-node (yes, only 3, no more and no less) CDH Hadoop cluster running on your local Mac machine, using open source project [arena-dev-cdh-hadoop](https://github.com/binyuanchen/arena-dev-cdh-hadoop).
 
@@ -26,8 +25,8 @@ Some highlight of such a cluster,
 
 With such a cluster, you no longer worry about confusions caused when your application code writes into a Jenkins or automation testing Hadoop cluster which is shared by automation tests.
 
-System and Software Requirements
-------------------------------
+### System and Software Requirements
+
 * Mac OS X (Yosemite and above) or Linux (Ubuntu 14.04 and above)
 * 20GB+ memory (other than your regular usage)
 
@@ -282,7 +281,7 @@ Similarly run the haveged container on host mgr2 and mgr3 and check the entropy 
 
 > Tips: it is key to run the haveged container before you run other containers such as cmserver, cmagent, cmproxy and kdc (if you are deploying a Kerberos protected cluster).
 
-<a name="Step19">Step 1.9</a> [KERBEROS-OPTIONAL]
+<a name="Step19">Step 1.9</a> [KRB-ONLY]
 ====
 
 Part 2: Deploying containers
