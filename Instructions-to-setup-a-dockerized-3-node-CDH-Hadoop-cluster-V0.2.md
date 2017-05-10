@@ -5,8 +5,8 @@ This is the V0.2 documentation for arena-dev-cdh-hadoop, it uses V0.2 release of
 Major changes in V0.2
 ---
 * haveged is 'externalized': this means haveged no longer runs as a service inside cmserver and cmagent containers, but runs outside, though still on the same host, as an individual container. There are 2 reasons behind this, (1) the --privileged requirement on running cmserver and cmagent containers is not a nice ask to users who have little control on granting linux kernel [capabilities](https://docs.docker.com/engine/security/security/#linux-kernel-capabilities) to containers. Running haveged as part of the cmserver and cmagent containers is one of the major factors that causes the --privileged requirements. In V0.2, we removed the haveged service from inside the cmserver and cmagent containers and run it outside (on the same host) using the [harbur/docker-haveged](https://github.com/harbur/docker-haveged) container. This change, together with some other changes, allow us to run cmserver and cmagent containers without --privileged for non-kerberos-protected cluster. (2) in real cases, the haveged service (internally running in cmserver/cmagent, or externally running on the same host) is normally not a concern at all.
-* removed the --privileged requirement on running cmserver and cmagent containers, for running non-kerberos-protected CDH Hadoop cluster
-* New deployer option that creates and runs the CDH Hadoop cluster in Kerberos mode
+* removed the --privileged requirement on running cmserver and cmagent containers, for non-kerberos-protected CDH Hadoop cluster.
+* New deployer option that creates and runs the CDH Hadoop cluster in Kerberos mode.
 * Java client examples for HBase, Pig and Spark. These examples demonstrates minimal way of configuring your Java client applications to access different services of Hadoop cluster. See [blog](https://binyuanchen.github.io/posts/update/2017/04/01/introduction-to-arena-dev-cdh-hadoop.html).
 
 Initiative
