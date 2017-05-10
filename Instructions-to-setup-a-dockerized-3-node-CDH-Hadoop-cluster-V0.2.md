@@ -126,7 +126,20 @@ In tab mgr1, execute,
 ```bash
 docker run --privileged -d harbur/haveged:1.7c-1
 ```
-, this will run a 
+, this will run a [haveged container](https://github.com/harbur/docker-haveged) on host mgr1. This container will continuously gathering entropy when it drops. After running this container, login to host mgr1 using
+```bash
+docker-machine ssh mgr1
+```
+, and check the entropy value by executing
+```bash
+cat /proc/sys/kernel/random/entropy_avail 
+1570
+```
+, you should the see the resulting entropy value be higher than 1000. (In my case above, it is 1570).
+
+Similarly run the haveged container on host mgr2 and mgr3 and check the entropy values on each host is higher than 1000.
+
+> Tips: it is key to run the haveged container before you run other containers such as cmserver, cmagent, cmproxy and kdc (if you are deploying a Kerberos protected cluster).
 
 <a name="Step15">Step 1.5</a>
 ====
