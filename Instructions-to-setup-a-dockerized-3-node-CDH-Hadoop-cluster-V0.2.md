@@ -40,15 +40,12 @@ With such a cluster, you no longer worry about confusions caused when your appli
 * install [paramiko](http://www.paramiko.org/installing.html): __pip install paramiko --user__ (the --user option is only if you want to install paramiko for your current user)
 * `git clone https://github.com/binyuanchen/arena-dev-cdh-hadoop.git` (later we will refer to the absolute path to the root directory of this cloned project as \<ARENA-SRC-ROOT\>)
 
-# IMPORTANT: 
+### IMPORTANT: 
 In the document below, if any step or sub-section is marked with __[KRB-ONLY]__, it means that step or sub-section is only required if you are setting up a kerberos protected Hadoop cluster. The config json file for a kerberos protected cluster is differentiated from that of a simple (non-kerberos protected) cluster in the naming: for example, config_3.json is for a simple cluster, config_3k.json is for a kerberos protected cluster.
 
-Part 1: Prepare the infrastructure
----------------------------
+## Part 1: Prepare the infrastructure
 
-
-<a name="Step11">Step 1.1</a>
-====
+### <a name="Step11">Step 1.1</a>
 
 open a terminal window and create 4 tabs in it and name the tabs as __mh-keystore__, __mgr1__, __mgr2__ and __mgr3__, later I will refer to these tabs as __tab mgr1__ or alike, when we will execute some commands against docker hosts.
 
