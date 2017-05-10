@@ -122,6 +122,12 @@ docker run -d -p 8500:8500 -h consul --name consul progrium/consul -server -boot
 ```
 > This creates and runs the consul store. We use this container to support the creation of cross hosts overlay network.
 
+In tab mgr1, execute,
+```bash
+docker run --privileged -d harbur/haveged:1.7c-1
+```
+, this will run a 
+
 <a name="Step15">Step 1.5</a>
 ====
 
