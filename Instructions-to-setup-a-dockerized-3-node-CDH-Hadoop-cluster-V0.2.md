@@ -21,6 +21,7 @@ Some highlight of such a cluster,
 * it is a cluster with more than one node, all nodes are running as docker containers,
 * if you screw the cluster, you can quickly setup a new one using deployer script (python),
 * the cluster is generic enough in the sense that once you verified your application code works well with the cluster, it doesn't take much effort to make it work with your production cluster,
+* both simple (non-kerberos protected) and kerberos protected cluster are supported,
 * the cluster is not for performance or production use.
 
 With such a cluster, you no longer worry about confusions caused when your application code writes into a Jenkins or automation testing Hadoop cluster which is shared by automation tests.
