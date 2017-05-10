@@ -1,5 +1,5 @@
 This is the V0.2 documentation for arena-dev-cdh-hadoop, it uses V0.2 release of docker images and deployer.
-
+<span style=“color:green;”> text goes here</span>
 [TODO] list V0.2 images locations
 
 Major changes in V0.2
