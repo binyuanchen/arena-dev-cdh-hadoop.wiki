@@ -680,7 +680,9 @@ python deployer.py \
 
 The deployment roughly takes 10-15 minutes. If the deployment succeeds, you will see the a 'DONE' message.
 
-If for some reason the deployment fails, you can clean up the arean Hadoop docker containers,
+## Deployment fails?
+
+If for some reason the deployment fails, you can clean up the arena Hadoop docker containers,
 
 In tab mgr1, execute,
 
