@@ -805,10 +805,35 @@ drwxr-x--x 3 hbase        hbase        400 May  6 00:12 40-hbase-MASTER
 ```
 , then,
 ```bash
-
-
-
-
+ls -rtl /var/run/cloudera-scm-agent/process/40-hbase-MASTER/hbase.keytab 
+-rw------- 1 hbase hbase 158 May  6 00:12 /var/run/cloudera-scm-agent/process/40-hbase-MASTER/hbase.keytab
+```
+, then
+```bash
+klist -kt /var/run/cloudera-scm-agent/process/40-hbase-MASTER/hbase.keytab
+Keytab name: FILE:/var/run/cloudera-scm-agent/process/40-hbase-MASTER/hbase.keytab
+KVNO Timestamp           Principal
+---- ------------------- ------------------------------------------------------
+   2 05/06/2017 00:07:57 hbase/cmc1.net1@EXAMPLE.COM
+   2 05/06/2017 00:07:57 hbase/cmc1.net1@EXAMPLE.COM
+```
+, then
+```bash
+kinit -kt /var/run/cloudera-scm-agent/process/40-hbase-MASTER/hbase.keytab hbase/cmc1.net1@EXAMPLE.COM
+```
+, then
+```bash
+hbase shell
+```
+, in hbase shell,
+```bash
+grant 'appadmin', 'RWXCA'
+exit
+```
+, then in cmc1,
+```bash
+kdestroy
+```
 
 How to use this cluster?
 ------------------------------
