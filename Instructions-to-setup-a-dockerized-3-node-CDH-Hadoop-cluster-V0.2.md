@@ -82,13 +82,10 @@ docker-machine restart mgr3
 , now check the ips of the hosts make sure they are as specified,
 
 ```bash
-docker-machine ip mh-keystore
+docker-machine ip mh-keystore; docker-machine ip mgr1; docker-machine ip mgr2; docker-machine ip mgr3
 192.168.99.50
-docker-machine ip mgr1
 192.168.99.51
-docker-machine ip mgr2
 192.168.99.52
-docker-machine ip mgr3
 192.168.99.53
 ```
 
