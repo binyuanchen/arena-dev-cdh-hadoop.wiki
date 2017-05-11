@@ -151,8 +151,8 @@ docker@mgr1:~$ cat /var/lib/boot2docker/profile
 
 EXTRA_ARGS='
 --label provider=virtualbox
---cluster-store=consul://192.168.98.100:8500/network
---cluster-advertise=192.168.97.100:2376
+--cluster-store=consul://192.168.99.50:8500/network
+--cluster-advertise=192.168.99.51:2376
 '
 CACERT=/var/lib/boot2docker/ca.pem
 DOCKER_HOST='-H tcp://0.0.0.0:2376'
@@ -164,8 +164,8 @@ SERVERCERT=/var/lib/boot2docker/server.pem
 Note the added 2 lines in the EXTRA_ARGS,
 
 ```bash
---cluster-store=consul://192.168.98.100:8500/network
---cluster-advertise=192.168.97.100:2376
+--cluster-store=consul://192.168.99.50:8500/network
+--cluster-advertise=192.168.99.51:2376
 ```
 
 Exit the ssh session from mgr1 after changing the profile.
@@ -177,8 +177,8 @@ docker@mgr2:~$ cat /var/lib/boot2docker/profile
 
 EXTRA_ARGS='
 --label provider=virtualbox
---cluster-store=consul://192.168.98.100:8500/network
---cluster-advertise=192.168.96.100:2376
+--cluster-store=consul://192.168.99.50:8500/network
+--cluster-advertise=192.168.99.52:2376
 '
 CACERT=/var/lib/boot2docker/ca.pem
 DOCKER_HOST='-H tcp://0.0.0.0:2376'
@@ -195,8 +195,8 @@ docker@mgr3:~$ cat /var/lib/boot2docker/profile
 
 EXTRA_ARGS='
 --label provider=virtualbox
---cluster-store=consul://192.168.98.100:8500/network
---cluster-advertise=192.168.95.100:2376
+--cluster-store=consul://192.168.99.50:8500/network
+--cluster-advertise=192.168.99.53:2376
 '
 CACERT=/var/lib/boot2docker/ca.pem
 DOCKER_HOST='-H tcp://0.0.0.0:2376'
