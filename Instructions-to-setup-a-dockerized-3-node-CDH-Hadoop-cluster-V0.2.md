@@ -204,13 +204,15 @@ SERVERCERT=/var/lib/boot2docker/server.pem
 
 ### <a name="Step16">Step 1.6</a>
 
-Restart hosts to pick up the changes in previous step. Verify after the restart of each host that its assigned ip has not changed. (The ips should not change!)
+Restart hosts to pick up the changes in previous step.
 
 In any tab, execute,
 
 ```bash
 docker-machine restart mgr1 mgr2 mgr3
 ```
+
+Verify after the restart of each host that its assigned ip has not changed. (The ips should not change!)
 
 At this point, you can verify that all three mgr hosts has successfully connected to the consul store, by browsing to url,
 ```http
@@ -234,6 +236,12 @@ Verify host mgr can see this network by issuing command in tab mgr2,
 
 ```bash
 docker network ls
+
+NETWORK ID          NAME                DRIVER              SCOPE
+c9d16a6905e4        bridge              bridge              local
+75e69974c0b5        host                host                local
+38dc5073c233        net1                overlay             global
+5eedde5747b1        none                null                local
 ```
 
 ### <a name="Step18">Step 1.8</a>
