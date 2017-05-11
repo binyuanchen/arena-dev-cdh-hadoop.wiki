@@ -71,10 +71,7 @@ echo "sudo kill \`more /var/run/udhcpc.eth1.pid\`;ifconfig eth1 192.168.99.53 ne
 ```
 , then restart the hosts,
 ```bash
-docker-machine restart mh-keystore
-docker-machine restart mgr1
-docker-machine restart mgr2
-docker-machine restart mgr3
+docker-machine restart mh-keystore mgr1 mgr2 mgr3
 ```
 , now check the ips of the hosts make sure they are as specified,
 
