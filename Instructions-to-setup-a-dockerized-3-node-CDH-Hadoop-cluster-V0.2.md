@@ -281,7 +281,7 @@ In tab mgr3, execute,
 docker run -d --net net1 -h kdc.net1 --name kdc -p 88:88 -p 749:749 binyuanchen/kdc:0.2
 ```
 
-## Part 2: Deploying containers
+## Part 2: Deploying cm containers: cmserver, cmagent, cmproxy
 
 All arena hadoop docker container images are available at [docker hub](https://hub.docker.com/r/binyuanchen/).
 
