@@ -1,7 +1,5 @@
 This is the V0.2 documentation for arena-dev-cdh-hadoop, it uses V0.2 release of docker images and deployer.
 
-[TODO] list V0.2 images locations
-
 ### Major changes in V0.2
 
 * Kerberos protected cluster: in V0.2, new deployer options are introduced to create Kerberos protected CDH Hadoop cluster.
