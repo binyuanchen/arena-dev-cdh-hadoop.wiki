@@ -60,45 +60,37 @@ docker-machine create -d virtualbox --virtualbox-disk-size "61440" --virtualbox-
 docker-machine create -d virtualbox --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr2
 docker-machine create -d virtualbox --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr3
 ```
-, then let
+> The above commands create 4 docker-machine hosts (a.k.a. Virtualbox vms), with names mh-keystore, mgr1, mgr2 and mgr3 with preconfigured memory and disk settings.
 
+, then change and fix the ip of the vms,
 ```bash
 echo "ifconfig eth1 192.168.99.50 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mh-keystore sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
-docker-machine restart mh-keystore
 
 echo "ifconfig eth1 192.168.99.51 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr1 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
-docker-machine restart mgr1
-
 
 echo "ifconfig eth1 192.168.99.52 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr2 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
-docker-machine restart mgr2
 
 echo "ifconfig eth1 192.168.99.53 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr3 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
+```
+, then restart the hosts,
+```bash
+docker-machine restart mh-keystore
+docker-machine restart mgr1
+docker-machine restart mgr2
 docker-machine restart mgr3
 ```
-
-> This four commands create four docker hosts, with names mh-keystore, mgr1, mgr2 and mgr3. mgr1 is configured to have 40GB of disk and 8GB of memory, mgr2 and mgr3 have the same disk, but with 6GB of memory each. 
-
-> You may also noticed that I configured different CIRD ranges for different hosts. This allows each host to get a fixed ip ending with '.100' in its own range, so concurrent restarting of hosts wont cause ip changes.
-
-After these four hosts are created successfully, collect the ip addresses assigned to these hosts,
+, now check the ips of the hosts make sure they are as specified,
 
 ```bash
 docker-machine ip mh-keystore
-```
-192.168.98.100
-```bash
+192.168.99.50
 docker-machine ip mgr1
-```
-192.168.97.100
-```bash
+192.168.99.51
 docker-machine ip mgr2
-```
-192.168.96.100
-```bash
+192.168.99.52
 docker-machine ip mgr3
+192.168.99.53
 ```
-192.168.95.100
 
 > Tips: remember the mappings between the docker host names and their assigned ips, as we will directly use these ips below without mentioning which hosts they belong to.
 
