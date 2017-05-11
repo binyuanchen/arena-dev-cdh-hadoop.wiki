@@ -56,34 +56,34 @@ An illustration of the four tabs is,
 in tab mgr1, execute below four commands, sequentially,
 
 ```bash
-docker-machine create -d virtualbox mh-keystore
-docker-machine create -d virtualbox --virtualbox-disk-size "40960" --virtualbox-memory "8192" mgr1
-docker-machine create -d virtualbox --virtualbox-disk-size "40960" --virtualbox-memory "6144" mgr2
-docker-machine create -d virtualbox --virtualbox-disk-size "40960" --virtualbox-memory "6144" mgr3
+docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.98.1/24" --virtualbox-disk-size "10240" --virtualbox-memory "8192" mh-keystore
+docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.97.1/24" --virtualbox-disk-size "61440" --virtualbox-memory "8192" mgr1
+docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.96.1/24" --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr2
+docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.95.1/24" --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr3
 ```
 
-> This four commands create four docker hosts, with names mh-keystore, mgr1, mgr2 and mgr3. mgr1 is configured to have 40GB of disk and 8GB of memory, mgr2 and mgr3 have the same disk, but with 6GB of memory each.
+> This four commands create four docker hosts, with names mh-keystore, mgr1, mgr2 and mgr3. mgr1 is configured to have 40GB of disk and 8GB of memory, mgr2 and mgr3 have the same disk, but with 6GB of memory each. You may also noticed that configured different cird ranges for different hosts. This allows each host to get a fixed ip ending with '.100' in its own range, so concurrent restarting of hosts wont cause ip changes.
 
 After these four hosts are created successfully, collect the ip addresses assigned to these hosts,
 
 ```bash
 docker-machine ip mh-keystore
 ```
-192.168.99.100
+192.168.98.100
 ```bash
 docker-machine ip mgr1
 ```
-192.168.99.101
+192.168.97.100
 ```bash
 docker-machine ip mgr2
 ```
-192.168.99.102
+192.168.96.100
 ```bash
 docker-machine ip mgr3
 ```
-192.168.99.103
+192.168.95.100
 
-> The above ips are the results on my machine, you may get different ips. But it is nevertheless important to remember the mappings between the docker host names and their assigned ips, as we will directly use these ips below without mentioning which hosts they belong to.
+> Tips: remember the mappings between the docker host names and their assigned ips, as we will directly use these ips below without mentioning which hosts they belong to.
 
 ### <a name="Step13">Step 1.3</a>
 
