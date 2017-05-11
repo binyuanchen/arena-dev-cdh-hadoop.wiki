@@ -88,6 +88,10 @@ docker-machine ip mh-keystore; docker-machine ip mgr1; docker-machine ip mgr2; d
 192.168.99.52
 192.168.99.53
 ```
+, finally, regenerate the certs for these hosts,
+```bash
+docker-machine regenerate-certs mh-keystore mgr1 mgr2 mgr3
+```
 
 > Important: Please note down the mappings between the docker host names and their ips, below we may directly use specific ip without mentioning which host it belongs to.
 
