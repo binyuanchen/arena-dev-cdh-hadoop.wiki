@@ -726,13 +726,11 @@ If above steps are completed without issues, you should see the admin UI similar
 
 At this point, your deployment is done and your have the cluster.
 
-Manual changes after cluster deployment
-------------------------------
+## Manual changes after cluster deployment
 
-Depending on what your client application is doing against the cluster, you may need to do one (or several) of the below manual changes after cluster deployment.
+You may need to do one (or several) of the below manual changes after cluster deployment.
 
-<a name="manual">MANUAL-1</a> grant everyone full access to /data
-====
+### <a name="manual1">MANUAL-1</a> grant everyone full access to /data
 
 In tab mgr1,
 
@@ -746,6 +744,41 @@ chmod 755 -R /data/
 ```
 
 Do the same for mgr2 and mgr3.
+
+### <a name="manual2">MANUAL-2</a> generate a keytab for user appadmin
+__[KRB-ONLY]__
+If you are creating a kerberos protected cluster, to access the services inside the Hadoop cluster using user appadmin, this users needs its keytab.
+
+In tab mgr3, login to container kdc, 
+```bash
+docker exec -it kdc sh
+```
+, inside container kdc, execute,
+```bash
+kadmin.local
+```
+, inside kadmin shell, execute,
+```bash
+addprinc -randkey appadmin
+xst -k /appadmin.keytab appadmin
+quit
+```
+
+The keytab file is generated under the current directory.
+
+```bash
+ls -l /appadmin.keytab 
+-rw-------    1 root     root           142 May  6 00:18 /appadmin.keytab
+```
+
+Now exit from container kdc, so you are on your Mac. You may want to copy the keytab somewhere to your Mac for your client application to use later from Mac. For example, in tab mgr3,
+```bash
+docker cp kdc:/appadmin.keytab /tmp
+chmod 644 /tmp/appadmin.keytab
+```
+
+> Tips: you may noticed that the generated appadmin.keytab file by default has file permission 600, and is owned by root. This will not be sufficient when your start to use it under different users such as appadmin. So changing its permission using chmod (or you can change owner if you like) is important.
+
 
 How to use this cluster?
 ------------------------------
