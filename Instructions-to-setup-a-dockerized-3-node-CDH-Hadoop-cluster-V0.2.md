@@ -544,7 +544,7 @@ Arena-dev-cdh-hadoop provides a deployer script to create a three-node CDH Hadoo
 | config_1.json  |Simple AuthN,<br>Zookeeper,<br>HDFS (NN, SN, DN),<br> HBASE(MASTER, RS) | [Follow](#Step31S1)      |
 | config_2.json  |Simple AuthN,<br>Zookeeper,<br>HDFS(NN, DN, JN, HA/Nameservice),<br>* Nameservice id: nameservice1<br>* namenode1: active on cmc1<br>* namenode2: standby on cmc2<br>HBASE(Master, RS),<br>Pig,<br>MR1 (mapreduce 0.20),<br>* JobTracler HA, and two FCs | [Follow](#Step31S2)    |
 | config_3.json  |Simple AuthN,<br>Zookeeper,<br>HDFS(NN, DN, JN, HA/Nameservice),<br>* Nameservice id: nameservice1<br>* namenode1: active on cmc1<br>* namenode2: standby on cmc2<br>HBASE(Master, RS),<br>Pig,<br>MR1 (mapreduce 0.20),<br>* JobTracler HA, and two FCs <br>Yarn,<br>Spark |  [Follow](#Step31S3)   |
-| config_3k.json  |Same as config_3.json, but the cluster is kerberos protected | [Follow](#Step31S3K)      |
+| config_3k.json  |__[KRB-ONLY]__<br>Same as config_3.json, but the cluster is kerberos protected | [Follow](#Step31S3K)      |
 
 ### <a name="Step31">Step 3.1</a> deploy cluster using deployer, depending on which config you pick
 
