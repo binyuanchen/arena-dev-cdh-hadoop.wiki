@@ -449,7 +449,7 @@ docker run -d \
 -h cmc3.net1 \
 binyuanchen/cmagent:0.2
 ```
-, otherwise (__[KRB-ONLy]__) if you are creating a kerberos protected cluster, in tab mgr3, execute,
+, otherwise (__[KRB-ONLY]__) if you are creating a kerberos protected cluster, in tab mgr3, execute,
 ```bash
 docker run -d \
 --net net1 \
@@ -521,12 +521,18 @@ If the ssh login succeeds, the communication over the overlay network 'net1' bet
 
 ### <a name="Step23">Step 2.3</a> Modify /etc/hosts on your Mac.
 
-Adding these entries below to /etc/hosts on your Mac to allow applications run on your Mac can access the arena hadoop containers via their names.
+Adding these entries below to /etc/hosts on your Mac to allow applications run on your Mac can access the arena Hadoop containers via their names.
 
 ```bash
 192.168.99.101	cmc1.net1 cmc1
 192.168.99.102  cmc2.net1 cmc2
 192.168.99.103  cmc3.net1 cmc3
+```
+
+__[KRB-ONLY]__ If you are creating a kerberos protected cluster, you also need to add this line to /etc/hosts on your Mac:
+
+```bash
+192.168.99.103	kdc.net1 kdc
 ```
 
 ## Part 3: pick a cluster config and deploy Hadoop cluster
