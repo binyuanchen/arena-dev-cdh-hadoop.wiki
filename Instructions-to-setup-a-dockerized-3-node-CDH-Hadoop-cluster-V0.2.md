@@ -218,11 +218,11 @@ In any tab, execute,
 docker-machine restart mgr1 mgr2 mgr3
 ```
 
-Verify after the restart of each host that its assigned ip has not changed. (The ips should not change!)
+Verify after the restart of each host that its assigned ip has not changed.
 
 At this point, you can verify that all three mgr hosts has successfully connected to the consul store, by browsing to url,
 ```http
-http://192.168.98.100:8500/ui/#/dc1/nodes/consul
+http://192.168.99.50:8500/ui/#/dc1/nodes/consul
 ```
 See an example of the UI results with 3 connected hosts below,
 
