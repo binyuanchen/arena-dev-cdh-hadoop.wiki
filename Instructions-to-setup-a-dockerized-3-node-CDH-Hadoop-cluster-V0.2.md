@@ -287,6 +287,8 @@ All arena hadoop docker container images are available at [docker hub](https://h
 
 ### <a name="Step21">Step 2.1</a> Create and run cmserver node, and its proxy
 
+First, create a cmserver container named cmc1 on host mgr1. Depending on whether your are creating a kerberos protected cluster or not, different commands is needed.
+
 If you are creating a non-kerberos protected cluster, in tab mgr1, execute,
 
 ```bash
@@ -308,6 +310,8 @@ docker run -d \
 binyuanchen/cmserver:0.2
 ```
 
+Next, create a cmproxy container named proxy1, this container forwards all requests (http or stream) originated from outside of the host to cmc1.
+
 In tab mgr1, execute,
 
 ```bash
@@ -321,6 +325,10 @@ docker run \
 -p 7180:7180 \
 -p 8020:8020 \
 -p 8021:8021 \
+-p 8030:8030 \
+-p 8031:8031 \
+-p 8032:8032 \
+-p 8033:8033 \
 -p 8042:8042 \
 -p 8088:8088 \
 -p 8085:8085 \
@@ -341,10 +349,10 @@ docker run \
 -p 60020:60020 \
 -p 60030:60030 \
 -e PROXIED_SERVER=cmc1 -e OVERLAY_NET=net1 \
--d binyuanchen/cmproxy:0.1
+-d binyuanchen/cmproxy:0.2
 ```
 
-> The cmserver node is given a name 'cmc1', its proxy is given a name 'proxy1'.
+> One question I collected from the user feedbacks from V0.1 is: why is this proxy needed?
 
 To (wait and) verify cmserver is up (the cloudera manager running on it is ready), tail the docker log of container cmc1, in tab mgr1,
 
