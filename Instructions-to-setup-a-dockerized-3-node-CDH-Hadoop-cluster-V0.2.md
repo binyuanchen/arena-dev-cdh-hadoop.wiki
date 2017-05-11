@@ -371,16 +371,28 @@ until below message is seen, which indicates cmc1 is ready,
 
 ### <a name="Step22">Step 2.2</a> Create and run two cmagent nodes, and their proxies
 
-In tab mgr2, execute,
+If you are creating a non-kerberos protected cluster, in tab mgr2, execute,
 
 ```bash
 docker run -d \
 --net net1 \
---privileged=true \
 --name cmc2 \
 -h cmc2.net1 \
-binyuanchen/cmagent:0.1
+binyuanchen/cmagent:0.2
+```
+, otherwise (__[KRB-ONLY]__) if you are creating a kerberos protected cluster, in tab mgr2, execute,
+```bash
+docker run -d \
+--net net1 \
+--cap-add=ALL \
+--name cmc2 \
+-h cmc2.net1 \
+binyuanchen/cmagent:0.2
+```
 
+In tab mgr2, execute,
+
+```bash
 docker run \
 --name proxy2 \
 --net net1 \
@@ -391,6 +403,10 @@ docker run \
 -p 7180:7180 \
 -p 8020:8020 \
 -p 8021:8021 \
+-p 8030:8030 \
+-p 8031:8031 \
+-p 8032:8032 \
+-p 8033:8033 \
 -p 8042:8042 \
 -p 8088:8088 \
 -p 8085:8085 \
@@ -411,10 +427,10 @@ docker run \
 -p 60020:60020 \
 -p 60030:60030 \
 -e PROXIED_SERVER=cmc2 -e OVERLAY_NET=net1 \
--d binyuanchen/cmproxy:0.1
+-d binyuanchen/cmproxy:0.2
 ```
 
-In tab mgr3, execute,
+If you are creating a non-kerberos protected cluster, in tab mgr3, execute,
 
 ```bash
 docker run -d \
@@ -422,8 +438,11 @@ docker run -d \
 --privileged=true \
 --name cmc3 \
 -h cmc3.net1 \
-binyuanchen/cmagent:0.1
+binyuanchen/cmagent:0.2
+```
+, otherwise (__[KRB-ONLy]__) if you are creating a kerberos protected cluster, in tab mgr3, execute,
 
+```bash
 docker run \
 --name proxy3 \
 --net net1 \
@@ -434,6 +453,10 @@ docker run \
 -p 7180:7180 \
 -p 8020:8020 \
 -p 8021:8021 \
+-p 8030:8030 \
+-p 8031:8031 \
+-p 8032:8032 \
+-p 8033:8033 \
 -p 8042:8042 \
 -p 8088:8088 \
 -p 8085:8085 \
@@ -454,7 +477,7 @@ docker run \
 -p 60020:60020 \
 -p 60030:60030 \
 -e PROXIED_SERVER=cmc3 -e OVERLAY_NET=net1 \
--d binyuanchen/cmproxy:0.1
+-d binyuanchen/cmproxy:0.2
 ```
 
 At this point, you can verify the connectivity between the docker containers running on different hosts:
