@@ -643,9 +643,42 @@ python deployer.py \
 --app_superuser appadmin
 ```
 
-<a name="Step31S3K">__Scenario-3k__</a> __[KRB-ONLY]__ __If you are deploying cluster with config_3k.json__
+<a name="Step31S3K">__Scenario-3k__</a> __If you are deploying cluster with config_3k.json__
 
-asdasd
+__[KRB-ONLY]__
+
+In tab mgr1,
+
+```bash
+cd <ARENA-SRC-ROOT>/deploy/
+```
+, then execute,
+
+```bash
+python deployer.py \
+--cm_user admin \
+--cm_pass admin \
+--cm_api_entrypoint cmc1.net1:7180 \
+--cluster_name Cluster1 \
+--cm_api_version v12 \
+--cmserver cmc1.net1 \
+--cmagents cmc2.net1,cmc3.net1 \
+--ssh_user root \
+--ssh_pass root \
+--ext_ssh_port 2222 \
+--cdh_parcel 5.7.1-1.cdh5.7.1.p0.11 \
+--cdh_version CDH5 \
+--cdh_full_version 5.7.1 \
+--cm_repo_url "http://archive.cloudera.com/cm5/redhat/7/x86_64/cm/5.7.1" \
+--gpg_key_custom_url "http://archive.cloudera.com/cm5/redhat/7/x86_64/cm/RPM-GPG-KEY-cloudera" \
+--config_file_location ./config_3k.json \
+--substitution_file_location ./substitution.json \
+--app_superuser appadmin \
+--authnz kerberos \
+--kdc_host kdc.net1 \
+--kadmin_username cloudera-scm/admin@EXAMPLE.COM \
+--kadmin_password 123456
+```
 
 The deployment roughly takes 10-15 minutes. If the deployment succeeds, you will see the a 'DONE' message.
 
