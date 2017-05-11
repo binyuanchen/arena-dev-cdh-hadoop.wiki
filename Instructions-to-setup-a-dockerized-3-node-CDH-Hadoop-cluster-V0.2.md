@@ -64,10 +64,10 @@ docker-machine create -d virtualbox --virtualbox-disk-size "30720" --virtualbox-
 
 , then change and fix the ip of the vms,
 ```bash
-echo "sudo kill `more /var/run/udhcpc.eth1.pid`\nifconfig eth1 192.168.99.50 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mh-keystore sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
-echo "sudo kill `more /var/run/udhcpc.eth1.pid`\nifconfig eth1 192.168.99.51 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr1 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
-echo "sudo kill `more /var/run/udhcpc.eth1.pid`\nifconfig eth1 192.168.99.52 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr2 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
-echo "sudo kill `more /var/run/udhcpc.eth1.pid`\nifconfig eth1 192.168.99.53 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr3 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
+echo "sudo kill \`more /var/run/udhcpc.eth1.pid\`;ifconfig eth1 192.168.99.50 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mh-keystore sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
+echo "sudo kill \`more /var/run/udhcpc.eth1.pid\`;ifconfig eth1 192.168.99.51 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr1 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
+echo "sudo kill \`more /var/run/udhcpc.eth1.pid\`;ifconfig eth1 192.168.99.52 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr2 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
+echo "sudo kill \`more /var/run/udhcpc.eth1.pid\`;ifconfig eth1 192.168.99.53 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr3 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
 ```
 , then restart the hosts,
 ```bash
