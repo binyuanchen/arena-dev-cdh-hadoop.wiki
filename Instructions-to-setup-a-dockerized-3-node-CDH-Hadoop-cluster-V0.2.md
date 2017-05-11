@@ -435,12 +435,21 @@ If you are creating a non-kerberos protected cluster, in tab mgr3, execute,
 ```bash
 docker run -d \
 --net net1 \
---privileged=true \
 --name cmc3 \
 -h cmc3.net1 \
 binyuanchen/cmagent:0.2
 ```
 , otherwise (__[KRB-ONLy]__) if you are creating a kerberos protected cluster, in tab mgr3, execute,
+```bash
+docker run -d \
+--net net1 \
+--cap-add=ALL \
+--name cmc3 \
+-h cmc3.net1 \
+binyuanchen/cmagent:0.2
+```
+
+In tab mgr3, execute,
 
 ```bash
 docker run \
