@@ -64,7 +64,7 @@ docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.95.1/24"
 
 > This four commands create four docker hosts, with names mh-keystore, mgr1, mgr2 and mgr3. mgr1 is configured to have 40GB of disk and 8GB of memory, mgr2 and mgr3 have the same disk, but with 6GB of memory each. 
 
-> You may also noticed that configured different cird ranges for different hosts. This allows each host to get a fixed ip ending with '.100' in its own range, so concurrent restarting of hosts wont cause ip changes.
+> You may also noticed that I configured different CIRD ranges for different hosts. This allows each host to get a fixed ip ending with '.100' in its own range, so concurrent restarting of hosts wont cause ip changes.
 
 After these four hosts are created successfully, collect the ip addresses assigned to these hosts,
 
