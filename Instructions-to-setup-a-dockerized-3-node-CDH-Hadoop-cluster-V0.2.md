@@ -273,9 +273,7 @@ Similarly run the haveged container on host mgr2 and mgr3 and check the entropy 
 
 ### <a name="Step19">Step 1.9</a> [KRB-ONLY]
 
-Create an arena kdc container on host mgr3.
-
-In tab mgr3, execute,
+If you are creating a kerberos protected cluster, a kdc server is needed. Here we will create it on host mgr3. In tab mgr3, execute,
 
 ```bash
 docker run -d --net net1 -h kdc.net1 --name kdc -p 88:88 -p 749:749 binyuanchen/kdc:0.2
@@ -287,7 +285,8 @@ All arena hadoop docker container images are available at [docker hub](https://h
 
 ### <a name="Step21">Step 2.1</a> Create and run cmserver node, and its proxy
 
-First, create a cmserver container named cmc1 on host mgr1. Depending on whether your are creating a kerberos protected cluster or not, different commands is needed.
+#### create a cmserver container named cmc1 on host mgr1
+Depending on whether your are creating a kerberos protected cluster or not, the command is different.
 
 If you are creating a non-kerberos protected cluster, in tab mgr1, execute,
 
@@ -310,7 +309,8 @@ docker run -d \
 binyuanchen/cmserver:0.2
 ```
 
-Next, create a cmproxy container named proxy1, this container forwards all requests (http or stream) originated from outside of the host to cmc1.
+### Create a cmproxy container named proxy1. 
+This container forwards all requests (http or stream) originated from outside of the host to cmc1.
 
 In tab mgr1, execute,
 
@@ -352,7 +352,7 @@ docker run \
 -d binyuanchen/cmproxy:0.2
 ```
 
-> One question I collected from the user feedbacks from V0.1 is: why is this proxy needed?
+> One question I got from the user feedbacks from V0.1 is: why is this proxy needed? Here are the reasons: (1) so I can easily expose new ports of cmserver or cmagent containers in an already deployed cluster (2) some Hadoop service listens only on eth0 interface (which is on the overlay network net1), in this case, client connecting from outside of the host normally fails. Proxy helps to solve the above issues.
 
 To (wait and) verify cmserver is up (the cloudera manager running on it is ready), tail the docker log of container cmc1, in tab mgr1,
 
