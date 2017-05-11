@@ -53,8 +53,7 @@ An illustration of the four tabs is,
 
 ![fourtabs](https://github.com/binyuanchen/binyuanchen.github.io/blob/master/images/fourtabs.png)
 
-<a name="Step12">Step 1.2</a>
-====
+### <a name="Step12">Step 1.2</a>
 
 in tab mgr1, execute below four commands, sequentially,
 
@@ -88,8 +87,7 @@ docker-machine ip mgr3
 
 > The above ips are the results on my machine, you may get different ips. But it is nevertheless important to remember the mappings between the docker host names and their assigned ips, as we will directly use these ips below without mentioning which hosts they belong to.
 
-<a name="Step13">Step 1.3</a>
-====
+### <a name="Step13">Step 1.3</a>
 
 In tab mh-keystore, execute,
 ```bash
@@ -111,8 +109,7 @@ In tab mgr3, execute,
 eval $(docker-machine env mgr3)
 ```
 
-<a name="Step14">Step 1.4</a>
-====
+### <a name="Step14">Step 1.4</a>
 
 In tab mh-keystore, execute,
 ```bash
@@ -120,8 +117,7 @@ docker run -d -p 8500:8500 -h consul --name consul progrium/consul -server -boot
 ```
 > This creates and runs the consul store. We use this container to support the creation of cross hosts overlay network.
 
-<a name="Step15">Step 1.5</a>
-====
+### <a name="Step15">Step 1.5</a>
 
 In tab mgr1, ssh into host mgr1, via
 ```bash
@@ -206,8 +202,7 @@ SERVERKEY=/var/lib/boot2docker/server-key.pem
 SERVERCERT=/var/lib/boot2docker/server.pem
 ```
 
-<a name="Step16">Step 1.6</a>
-====
+### <a name="Step16">Step 1.6</a>
 
 Restart hosts to pick up the changes in previous step. Note __you must perform the host restarts in sequential, one at a time__. Verify after the restart of each host that its assigned ip has not changed
 
@@ -239,8 +234,7 @@ See an example of the UI results with 3 connected hosts below,
 
 ![consul_ui_connected_hosts](https://github.com/binyuanchen/binyuanchen.github.io/blob/master/images/consul_ui_1.png)
 
-<a name="Step17">Step 1.7</a>
-====
+### <a name="Step17">Step 1.7</a>
 
 Create an overlay network, named 'net1', all arena hadoop containers created later will communicate over this network.
 
@@ -256,8 +250,7 @@ Verify host mgr can see this network by issuing command in tab mgr2,
 docker network ls
 ```
 
-<a name="Step18">Step 1.8</a>
-====
+### <a name="Step18">Step 1.8</a>
 
 In tab mgr1, execute,
 ```bash
@@ -278,16 +271,13 @@ Similarly run the haveged container on host mgr2 and mgr3 and check the entropy 
 
 > Tips: it is key to run the haveged container before you run other containers such as cmserver, cmagent, cmproxy and kdc (if you are deploying a Kerberos protected cluster).
 
-<a name="Step19">Step 1.9</a> [KRB-ONLY]
-====
+### <a name="Step19">Step 1.9</a> [KRB-ONLY]
 
-Part 2: Deploying containers
-------------------------------------
+## Part 2: Deploying containers
 
 All arena hadoop docker container images are available at [docker hub](https://hub.docker.com/r/binyuanchen/).
 
-<a name="Step21">Step 2.1</a> Create and run cmserver node, and its proxy
-====
+### <a name="Step21">Step 2.1</a> Create and run cmserver node, and its proxy
 
 In tab mgr1, execute,
 
@@ -349,8 +339,7 @@ until below message is seen, which indicates cmc1 is ready,
 2017-03-29 16:25:01,610 INFO exited: cmlauncher (exit status 0; expected)
 ```
 
-<a name="Step22">Step 2.2</a> Create and run two cmagent nodes, and their proxies
-====
+### <a name="Step22">Step 2.2</a> Create and run two cmagent nodes, and their proxies
 
 In tab mgr2, execute,
 
@@ -454,8 +443,7 @@ ssh root@cmc2
 
 If the ssh login succeeds, the communication over the overlay network 'net1' between container cmc1 and cmc2 on two different hosts works.
 
-<a name="Step23">Step 2.3</a> Modify /etc/hosts on your Mac.
-====
+### <a name="Step23">Step 2.3</a> Modify /etc/hosts on your Mac.
 
 Adding these entries below to /etc/hosts on your Mac to allow applications run on your Mac can access the arena hadoop containers via their names.
 
@@ -465,8 +453,7 @@ Adding these entries below to /etc/hosts on your Mac to allow applications run o
 192.168.99.103  cmc3.net1 cmc3
 ```
 
-Part 3: pick a cluster config and deploy Hadoop cluster
-------------------------------------
+## Part 3: pick a cluster config and deploy Hadoop cluster
 
 Arena-dev-cdh-hadoop provides deploy scripts to create a three-node CDH Hadoop clusters with different configurations. The cluster configurations are specified in config files. Here is a summary of how the cluster will be configured per config file. All config files are under \<ARENA-SRC-ROOT\>/deploy/ directory.
 
@@ -476,8 +463,7 @@ Arena-dev-cdh-hadoop provides deploy scripts to create a three-node CDH Hadoop c
 | config_2.json  |Simple AuthN,<br>Zookeeper,<br>HDFS(NN, DN, JN, HA/Nameservice),<br>* Nameservice id: nameservice1<br>* namenode1: active on cmc1<br>* namenode2: standby on cmc2<br>HBASE(Master, RS),<br>Pig,<br>MR1 (mapreduce 0.20),<br>* JobTracler HA, and two FCs | [Follow](#Step31S2)    |
 | config_3.json  |Simple AuthN,<br>Zookeeper,<br>HDFS(NN, DN, JN, HA/Nameservice),<br>* Nameservice id: nameservice1<br>* namenode1: active on cmc1<br>* namenode2: standby on cmc2<br>HBASE(Master, RS),<br>Pig,<br>MR1 (mapreduce 0.20),<br>* JobTracler HA, and two FCs <br>Yarn,<br>Spark |  [Follow](#Step31S3)   |
 
-<a name="Step31">Step 3.1</a> deploy cluster using deployer, depending on which config you pick
-====
+### <a name="Step31">Step 3.1</a> deploy cluster using deployer, depending on which config you pick
 
 You will deploy your Hadoop cluster by picking any one of below scenarios.
 
@@ -597,8 +583,7 @@ docker stop cmc3 proxy3; docker rm -v cmc3 proxy3
 ```
 , then go back to [step](#Step21) and start from there.
 
-<a name="Step32">Step 3.2</a> Login to Cloudera Manager UI (running on cmc1) to check cluster status
-====
+### <a name="Step32">Step 3.2</a> Login to Cloudera Manager UI (running on cmc1) to check cluster status
 
 On your Mac, open a browser and access this URL, login with admin:admin.
 
