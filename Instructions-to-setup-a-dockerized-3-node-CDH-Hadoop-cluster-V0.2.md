@@ -273,6 +273,14 @@ Similarly run the haveged container on host mgr2 and mgr3 and check the entropy 
 
 ### <a name="Step19">Step 1.9</a> [KRB-ONLY]
 
+Create a arena kdc container on host mgr3.
+
+In tab mgr3, execute,
+
+```bash
+docker run -d --net net1 -h kdc.net1 --name kdc -p 88:88 -p 749:749 binyuanchen/kdc:0.2
+```
+
 ## Part 2: Deploying containers
 
 All arena hadoop docker container images are available at [docker hub](https://hub.docker.com/r/binyuanchen/).
