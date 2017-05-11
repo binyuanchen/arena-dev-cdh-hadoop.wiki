@@ -92,7 +92,7 @@ docker-machine ip mgr3
 192.168.99.53
 ```
 
-> Tips: remember the mappings between the docker host names and their assigned ips, as we will directly use these ips below without mentioning which hosts they belong to.
+> Important: Please note down the mappings between the docker host names and their ips, below we may directly use specific ip without mentioning which host it belongs to.
 
 ### <a name="Step13">Step 1.3</a>
 
