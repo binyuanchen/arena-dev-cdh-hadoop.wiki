@@ -56,19 +56,19 @@ An illustration of the four tabs is,
 in tab mgr1, execute below four commands, sequentially,
 
 ```bash
-docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.98.1/24" --virtualbox-disk-size "10240" --virtualbox-memory "8192" mh-keystore
+docker-machine create -d virtualbox --virtualbox-disk-size "10240" --virtualbox-memory "8192" mh-keystore
 echo "ifconfig eth1 192.168.99.50 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mh-keystore sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
 docker-machine restart mh-keystore
 
-docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.97.1/24" --virtualbox-disk-size "61440" --virtualbox-memory "8192" mgr1
+docker-machine create -d virtualbox --virtualbox-disk-size "61440" --virtualbox-memory "8192" mgr1
 echo "ifconfig eth1 192.168.99.51 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr1 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
 docker-machine restart mgr1
 
-docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.96.1/24" --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr2
+docker-machine create -d virtualbox --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr2
 echo "ifconfig eth1 192.168.99.52 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr2 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
 docker-machine restart mgr2
 
-docker-machine create -d virtualbox --virtualbox-hostonly-cidr "192.168.95.1/24" --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr3
+docker-machine create -d virtualbox --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr3
 echo "ifconfig eth1 192.168.99.53 netmask 255.255.255.0 broadcast 192.168.99.255 up" | docker-machine ssh mgr3 sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null
 docker-machine restart mgr3
 ```
