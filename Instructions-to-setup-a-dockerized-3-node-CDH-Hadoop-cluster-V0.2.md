@@ -537,13 +537,14 @@ __[KRB-ONLY]__ If you are creating a kerberos protected cluster, you also need t
 
 ## Part 3: pick a cluster config and deploy Hadoop cluster
 
-Arena-dev-cdh-hadoop provides deploy scripts to create a three-node CDH Hadoop clusters with different configurations. The cluster configurations are specified in config files. Here is a summary of how the cluster will be configured per config file. All config files are under \<ARENA-SRC-ROOT\>/deploy/ directory.
+Arena-dev-cdh-hadoop provides a deployer script to create a three-node CDH Hadoop clusters with different configurations. The cluster configurations are specified in (json) config files. Here is a summary of how the cluster is configured per config file. All config files are under \<ARENA-SRC-ROOT\>/deploy/ directory.
 
 |  Scenario/Config   |  Cluster Spec                    | to deploy,      |
 |-----------------|----------------------------------|-----------------|
 | config_1.json  |Simple AuthN,<br>Zookeeper,<br>HDFS (NN, SN, DN),<br> HBASE(MASTER, RS) | [Follow](#Step31S1)      |
 | config_2.json  |Simple AuthN,<br>Zookeeper,<br>HDFS(NN, DN, JN, HA/Nameservice),<br>* Nameservice id: nameservice1<br>* namenode1: active on cmc1<br>* namenode2: standby on cmc2<br>HBASE(Master, RS),<br>Pig,<br>MR1 (mapreduce 0.20),<br>* JobTracler HA, and two FCs | [Follow](#Step31S2)    |
 | config_3.json  |Simple AuthN,<br>Zookeeper,<br>HDFS(NN, DN, JN, HA/Nameservice),<br>* Nameservice id: nameservice1<br>* namenode1: active on cmc1<br>* namenode2: standby on cmc2<br>HBASE(Master, RS),<br>Pig,<br>MR1 (mapreduce 0.20),<br>* JobTracler HA, and two FCs <br>Yarn,<br>Spark |  [Follow](#Step31S3)   |
+| config_3k.json  |Same as config_3.json, but the cluster is kerberos protected | [Follow](#Step31S3K)      |
 
 ### <a name="Step31">Step 3.1</a> deploy cluster using deployer, depending on which config you pick
 
@@ -641,6 +642,10 @@ python deployer.py \
 --substitution_file_location ./substitution.json \
 --app_superuser appadmin
 ```
+
+<a name="Step31S3K">__Scenario-3k__</a> __[KRB-ONLY]__ __If you are deploying cluster with config_3k.json__
+
+asdasd
 
 The deployment roughly takes 10-15 minutes. If the deployment succeeds, you will see the a 'DONE' message.
 
