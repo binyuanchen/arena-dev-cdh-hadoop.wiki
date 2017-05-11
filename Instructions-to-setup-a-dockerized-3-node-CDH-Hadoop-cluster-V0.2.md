@@ -837,9 +837,9 @@ kdestroy
 
 How to use this cluster?
 ------------------------------
-[TODO] I will write another blog regarding how to use this cluster (writing Java clients, running Pig jobs, running Spark jobs etc.) Coming soon...
+This blog ["Just enough configurations for Hadoop applications"](https://binyuanchen.github.io/posts/update/2017/04/01/introduction-to-arena-dev-cdh-hadoop.html) describes in details a series of examples of how Java client applications access a Hadoop cluster.
 
-For now, keep in mind that you can not do much with the default login user 'root'. During the cluster deploy, a super user 'appadmin' is create, you should use this user (__su - appadmin__) to do everything you want on this cluster.
+Keep in mind also that with the default login user 'root' to the cmserver and cmagent containers, you can not do much useful stuff. The deployer script creates an user 'appadmin' during deployment, you can use this user (__su - appadmin__) to do everything you want on this cluster.
 
 Limitations and known issues
 ------------------------------
