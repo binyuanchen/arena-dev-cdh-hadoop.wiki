@@ -265,7 +265,7 @@ docker-machine ssh mgr1
 cat /proc/sys/kernel/random/entropy_avail 
 1570
 ```
-, you should the see the resulting entropy value be higher than 1000. (In my case above, it is 1570).
+, you should the see the resulting entropy value higher than 1000. (In my case above, it is 1570).
 
 Similarly run the haveged container on host mgr2 and mgr3 and check the entropy values on each host is higher than 1000.
 
@@ -273,7 +273,7 @@ Similarly run the haveged container on host mgr2 and mgr3 and check the entropy 
 
 ### <a name="Step19">Step 1.9</a> [KRB-ONLY]
 
-Create a arena kdc container on host mgr3.
+Create an arena kdc container on host mgr3.
 
 In tab mgr3, execute,
 
@@ -287,16 +287,30 @@ All arena hadoop docker container images are available at [docker hub](https://h
 
 ### <a name="Step21">Step 2.1</a> Create and run cmserver node, and its proxy
 
-In tab mgr1, execute,
+If you are creating a non-kerberos protected cluster, in tab mgr1, execute,
 
 ```bash
 docker run -d \
 --net net1 \
---privileged=true \
 --name cmc1 \
 -h cmc1.net1 \
-binyuanchen/cmserver:0.1
+binyuanchen/cmserver:0.2
+```
+> note that no --privileged=true or --cap-add=ALL is required.
 
+, otherwise __[KRB-ONLY]__, if you are creating a kerberos protected cluster, in tab mgr1, execute, 
+```bash
+docker run -d \
+--net net1 \
+--cap-add=ALL \
+--name cmc1 \
+-h cmc1.net1 \
+binyuanchen/cmserver:0.2
+```
+
+In tab mgr1, execute,
+
+```bash
 docker run \
 --name proxy1 \
 --net net1 \
