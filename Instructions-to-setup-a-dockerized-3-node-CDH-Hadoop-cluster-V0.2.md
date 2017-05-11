@@ -77,11 +77,12 @@ docker-machine restart mh-keystore mgr1 mgr2 mgr3
 
 ```bash
 docker-machine ip mh-keystore; docker-machine ip mgr1; docker-machine ip mgr2; docker-machine ip mgr3
+```
 192.168.99.50
 192.168.99.51
 192.168.99.52
 192.168.99.53
-```
+
 , finally, regenerate the certs for these hosts,
 ```bash
 docker-machine regenerate-certs mh-keystore mgr1 mgr2 mgr3
