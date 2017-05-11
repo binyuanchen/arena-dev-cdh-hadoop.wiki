@@ -290,7 +290,7 @@ docker run -d \
 --net net1 \
 --name cmc1 \
 -h cmc1.net1 \
-binyuanchen/cmserver:0.2
+binyuanchen/cmserver:0.2.0
 ```
 > note that no --privileged=true or --cap-add=ALL is required.
 
@@ -301,7 +301,7 @@ docker run -d \
 --cap-add=ALL \
 --name cmc1 \
 -h cmc1.net1 \
-binyuanchen/cmserver:0.2
+binyuanchen/cmserver:0.2.0
 ```
 
 #### Create a cmproxy container named proxy1 on host mgr1 
@@ -345,7 +345,7 @@ docker run \
 -p 60020:60020 \
 -p 60030:60030 \
 -e PROXIED_SERVER=cmc1 -e OVERLAY_NET=net1 \
--d binyuanchen/cmproxy:0.2
+-d binyuanchen/cmproxy:0.2.0
 ```
 
 > One question I got from the user feedbacks from V0.1 is: why is this proxy needed? Here are the reasons: (1) so I can easily expose new ports of cmserver or cmagent containers in an already deployed cluster (2) some Hadoop service listens only on eth0 interface (which is on the overlay network net1), in this case, client connecting from outside of the host normally fails. Proxy helps to solve the above issues.
@@ -376,7 +376,7 @@ docker run -d \
 --net net1 \
 --name cmc2 \
 -h cmc2.net1 \
-binyuanchen/cmagent:0.2
+binyuanchen/cmagent:0.2.0
 ```
 , otherwise (__[KRB-ONLY]__) if you are creating a kerberos protected cluster, in tab mgr2, execute,
 ```bash
@@ -385,7 +385,7 @@ docker run -d \
 --cap-add=ALL \
 --name cmc2 \
 -h cmc2.net1 \
-binyuanchen/cmagent:0.2
+binyuanchen/cmagent:0.2.0
 ```
 
 #### Create a cmproxy container named proxy2 on host mgr2
@@ -429,7 +429,7 @@ docker run \
 -p 60020:60020 \
 -p 60030:60030 \
 -e PROXIED_SERVER=cmc2 -e OVERLAY_NET=net1 \
--d binyuanchen/cmproxy:0.2
+-d binyuanchen/cmproxy:0.2.0
 ```
 
 #### Create a cmagent container named cmc3 on host mgr3
@@ -441,7 +441,7 @@ docker run -d \
 --net net1 \
 --name cmc3 \
 -h cmc3.net1 \
-binyuanchen/cmagent:0.2
+binyuanchen/cmagent:0.2.0
 ```
 , otherwise (__[KRB-ONLY]__) if you are creating a kerberos protected cluster, in tab mgr3, execute,
 ```bash
@@ -450,7 +450,7 @@ docker run -d \
 --cap-add=ALL \
 --name cmc3 \
 -h cmc3.net1 \
-binyuanchen/cmagent:0.2
+binyuanchen/cmagent:0.2.0
 ```
 
 #### Create a cmproxy container named proxy3 on host mgr3
@@ -494,7 +494,7 @@ docker run \
 -p 60020:60020 \
 -p 60030:60030 \
 -e PROXIED_SERVER=cmc3 -e OVERLAY_NET=net1 \
--d binyuanchen/cmproxy:0.2
+-d binyuanchen/cmproxy:0.2.0
 ```
 
 At this point, you can verify the connectivity between the docker containers running on different hosts:
