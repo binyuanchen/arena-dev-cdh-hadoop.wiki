@@ -682,7 +682,7 @@ python deployer.py \
 
 The deployment roughly takes 10-15 minutes. If the deployment succeeds, you will see the a 'DONE' message.
 
-If for some reason the deployment fails, you can clean up the arean Hadoop docker container,
+If for some reason the deployment fails, you can clean up the arean Hadoop docker containers,
 
 In tab mgr1, execute,
 
@@ -701,6 +701,15 @@ In tab mgr3, execute,
 ```bash
 docker stop cmc3 proxy3; docker rm -v cmc3 proxy3
 ```
+
+__[KRB-ONLY]__ If the cluster you attempted to create was a kerberos protected cluster, you need clean the kdc container too, in tab mgr3, execute,
+
+```bash
+docker stop kdc; docker rm -v kdc
+```
+
+> of course, this means any keytab files you generated using this kdc before are invalid too.
+
 , then go back to [step](#Step21) and start from there.
 
 ### <a name="Step32">Step 3.2</a> Login to Cloudera Manager UI (running on cmc1) to check cluster status
