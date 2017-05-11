@@ -286,7 +286,8 @@ All arena hadoop docker container images are available at [docker hub](https://h
 ### <a name="Step21">Step 2.1</a> Create and run cmserver node, and its proxy
 
 #### create a cmserver container named cmc1 on host mgr1
-Depending on whether your are creating a kerberos protected cluster or not, the command is different.
+
+> Depending on whether your are creating a kerberos protected cluster or not, the command is different.
 
 If you are creating a non-kerberos protected cluster, in tab mgr1, execute,
 
@@ -309,7 +310,8 @@ docker run -d \
 binyuanchen/cmserver:0.2
 ```
 
-### Create a cmproxy container named proxy1. 
+#### Create a cmproxy container named proxy1 on host mgr1 
+
 This container forwards all requests (http or stream) originated from outside of the host to cmc1.
 
 In tab mgr1, execute,
@@ -371,7 +373,7 @@ until below message is seen, which indicates cmc1 is ready,
 
 ### <a name="Step22">Step 2.2</a> Create and run two cmagent nodes, and their proxies
 
-#### title1
+#### Create a cmagent container named cmc2 on host mgr2
 
 If you are creating a non-kerberos protected cluster, in tab mgr2, execute,
 
@@ -391,6 +393,10 @@ docker run -d \
 -h cmc2.net1 \
 binyuanchen/cmagent:0.2
 ```
+
+#### Create a cmproxy container named proxy2 on host mgr2
+
+This proxy2 forwards all requests (http or stream) from outside of the host to container cmc2.
 
 In tab mgr2, execute,
 
@@ -432,6 +438,8 @@ docker run \
 -d binyuanchen/cmproxy:0.2
 ```
 
+#### Create a cmagent container named cmc3 on host mgr3
+
 If you are creating a non-kerberos protected cluster, in tab mgr3, execute,
 
 ```bash
@@ -450,6 +458,10 @@ docker run -d \
 -h cmc3.net1 \
 binyuanchen/cmagent:0.2
 ```
+
+#### Create a cmproxy container named proxy3 on host mgr3
+
+This proxy3 forwards all requests (http or stream) from outside of the host to container cmc3.
 
 In tab mgr3, execute,
 
