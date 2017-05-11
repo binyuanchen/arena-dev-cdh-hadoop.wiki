@@ -730,7 +730,9 @@ At this point, your deployment is done and your have the cluster.
 
 You may need to do one (or several) of the below manual changes after cluster deployment.
 
-### <a name="manual1">MANUAL-1</a> grant everyone full access to /data
+### <a name="manual1">[MANUAL-1]</a> grant everyone full access to /data
+
+You very likely need to do this if your application is submitting map-reduce jobs to MR2, or running spark jobs.
 
 In tab mgr1,
 
@@ -745,7 +747,7 @@ chmod 755 -R /data/
 
 Do the same for mgr2 and mgr3.
 
-### <a name="manual2">MANUAL-2</a> generate a keytab for user appadmin
+### <a name="manual2">[MANUAL-2]</a> generate a keytab for user appadmin
 __[KRB-ONLY]__
 If you are creating a kerberos protected cluster, to access the services inside the Hadoop cluster using user appadmin, this users needs its keytab.
 
@@ -777,7 +779,35 @@ docker cp kdc:/appadmin.keytab /tmp
 chmod 644 /tmp/appadmin.keytab
 ```
 
-> Tips: you may noticed that the generated appadmin.keytab file by default has file permission 600, and is owned by root. This will not be sufficient when your start to use it under different users such as appadmin. So changing its permission using chmod (or you can change owner if you like) is important.
+> Tips: you may noticed that the generated appadmin.keytab file by default has file permission 600, and is owned by root. This will not be sufficient when your application start to use it while running as different users such as appadmin. So changing its permission using chmod (or you can change owner if you like) is important.
+
+### <a name="manual3">[MANUAL-3]</a> granting user appadmin ADMIN permissions in whole HBase namespaces.
+
+You may need this if your application is access HBase.
+
+In tab mgr1, login to container cmc1,
+```bash
+docker exec -it cmc1 bash
+```
+, in cmc1, execute (as root),
+```bash
+hbase shell
+```
+, in hbase shell,
+```bash
+grant 'appadmin', 'RWXCA'
+```
+
+Note, above procedure works for non-kerberos protected cluster. For a kerberos protected cluster, after logging into container cmc1,
+```bash
+ls -rtl /var/run/cloudera-scm-agent/process/ | grep "hbase-MASTER"
+drwxr-x--x 3 hbase        hbase        400 May  6 00:12 40-hbase-MASTER
+```
+, then,
+```bash
+
+
+
 
 
 How to use this cluster?
