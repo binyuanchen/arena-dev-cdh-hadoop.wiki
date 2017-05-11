@@ -147,8 +147,8 @@ docker@mgr1:~$ cat /var/lib/boot2docker/profile
 
 EXTRA_ARGS='
 --label provider=virtualbox
---cluster-store=consul://192.168.99.100:8500/network
---cluster-advertise=192.168.99.101:2376
+--cluster-store=consul://192.168.98.100:8500/network
+--cluster-advertise=192.168.97.100:2376
 '
 CACERT=/var/lib/boot2docker/ca.pem
 DOCKER_HOST='-H tcp://0.0.0.0:2376'
@@ -160,8 +160,8 @@ SERVERCERT=/var/lib/boot2docker/server.pem
 Note the added 2 lines in the EXTRA_ARGS,
 
 ```bash
---cluster-store=consul://192.168.99.100:8500/network
---cluster-advertise=192.168.99.101:2376
+--cluster-store=consul://192.168.98.100:8500/network
+--cluster-advertise=192.168.97.100:2376
 ```
 
 Exit the ssh session from mgr1 after changing the profile.
@@ -173,8 +173,8 @@ docker@mgr2:~$ cat /var/lib/boot2docker/profile
 
 EXTRA_ARGS='
 --label provider=virtualbox
---cluster-store=consul://192.168.99.100:8500/network
---cluster-advertise=192.168.99.102:2376
+--cluster-store=consul://192.168.98.100:8500/network
+--cluster-advertise=192.168.96.100:2376
 '
 CACERT=/var/lib/boot2docker/ca.pem
 DOCKER_HOST='-H tcp://0.0.0.0:2376'
@@ -191,8 +191,8 @@ docker@mgr3:~$ cat /var/lib/boot2docker/profile
 
 EXTRA_ARGS='
 --label provider=virtualbox
---cluster-store=consul://192.168.99.100:8500/network
---cluster-advertise=192.168.99.103:2376
+--cluster-store=consul://192.168.98.100:8500/network
+--cluster-advertise=192.168.95.100:2376
 '
 CACERT=/var/lib/boot2docker/ca.pem
 DOCKER_HOST='-H tcp://0.0.0.0:2376'
@@ -204,31 +204,17 @@ SERVERCERT=/var/lib/boot2docker/server.pem
 
 ### <a name="Step16">Step 1.6</a>
 
-Restart hosts to pick up the changes in previous step. Note __you must perform the host restarts in sequential, one at a time__. Verify after the restart of each host that its assigned ip has not changed
+Restart hosts to pick up the changes in previous step. Verify after the restart of each host that its assigned ip has not changed. (The ips should not change!)
 
-In tab mgr1, execute,
-
-```bash
-docker-machine restart mgr1
-docker-machine ip mgr1
-```
-192.168.99.101
+In any tab, execute,
 
 ```bash
-docker-machine restart mgr2
-docker-machine ip mgr2
+docker-machine restart mgr1 mgr2 mgr3
 ```
-192.168.99.102
-
-```bash
-docker-machine restart mgr3
-docker-machine ip mgr3
-```
-192.168.99.103
 
 At this point, you can verify that all three mgr hosts has successfully connected to the consul store, by browsing to url,
 ```http
-http://192.168.99.100:8500/ui/#/dc1/nodes/consul
+http://192.168.98.100:8500/ui/#/dc1/nodes/consul
 ```
 See an example of the UI results with 3 connected hosts below,
 
