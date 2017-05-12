@@ -162,12 +162,18 @@ DOCKER_STORAGE=aufs
 DOCKER_TLS=auto
 SERVERKEY=/var/lib/boot2docker/server-key.pem
 SERVERCERT=/var/lib/boot2docker/server.pem
+ulimit -l 1024000
 ```
 Note the added 2 lines in the EXTRA_ARGS,
 
 ```bash
 --cluster-store=consul://192.168.99.50:8500/network
 --cluster-advertise=192.168.99.51:2376
+```
+
+and the added single line at the end of the file,
+```bash
+ulimit -l 1024000
 ```
 
 Exit the ssh session from mgr1 after changing the profile.
