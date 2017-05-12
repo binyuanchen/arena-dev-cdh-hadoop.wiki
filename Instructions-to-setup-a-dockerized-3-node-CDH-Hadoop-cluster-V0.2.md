@@ -741,7 +741,7 @@ You may need to do one (or several) of the below manual changes after cluster de
 
 ### <a name="manual1">[MANUAL-1]</a> grant everyone full access to /data
 
-You very likely need to do this if your application is submitting map-reduce jobs to MR2, or running spark jobs.
+If you are using a kerberos protected cluster, it is likely you need this, otherwise you may not need this.
 
 In tab mgr1,
 
