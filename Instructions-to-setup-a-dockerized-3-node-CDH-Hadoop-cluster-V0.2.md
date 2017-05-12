@@ -152,9 +152,9 @@ SERVERCERT=/var/lib/boot2docker/server.pem
 docker@mgr1:~$ cat /var/lib/boot2docker/profile
 
 EXTRA_ARGS='
-\-\-label provider=virtualbox
-+ --cluster-store=consul://192.168.99.50:8500/network
-+ --cluster-advertise=192.168.99.51:2376
+--label provider=virtualbox
++--cluster-store=consul://192.168.99.50:8500/network
++--cluster-advertise=192.168.99.51:2376
 '
 CACERT=/var/lib/boot2docker/ca.pem
 DOCKER_HOST='-H tcp://0.0.0.0:2376'
@@ -162,7 +162,7 @@ DOCKER_STORAGE=aufs
 DOCKER_TLS=auto
 SERVERKEY=/var/lib/boot2docker/server-key.pem
 SERVERCERT=/var/lib/boot2docker/server.pem
-+ ulimit -l 1024000
++ulimit -l 1024000
 ```
 Note the added 2 lines in the EXTRA_ARGS,
 
