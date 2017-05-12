@@ -55,7 +55,7 @@ An illustration of the four tabs is,
 
 in any tab, first create 4 virtualbox vms using docker-machine command,
 ```bash
-docker-machine create -d virtualbox --virtualbox-disk-size "10240" --virtualbox-memory "8192" mh-keystore
+docker-machine create -d virtualbox --virtualbox-disk-size "10240" --virtualbox-memory "512" mh-keystore
 docker-machine create -d virtualbox --virtualbox-disk-size "61440" --virtualbox-memory "8192" mgr1
 docker-machine create -d virtualbox --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr2
 docker-machine create -d virtualbox --virtualbox-disk-size "30720" --virtualbox-memory "4096" mgr3
