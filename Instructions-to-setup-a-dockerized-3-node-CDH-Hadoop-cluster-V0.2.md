@@ -152,7 +152,7 @@ SERVERCERT=/var/lib/boot2docker/server.pem
 docker@mgr1:~$ cat /var/lib/boot2docker/profile
 
 EXTRA_ARGS='
---label provider=virtualbox
+\-\-label provider=virtualbox
 + --cluster-store=consul://192.168.99.50:8500/network
 + --cluster-advertise=192.168.99.51:2376
 '
