@@ -847,7 +847,7 @@ How to use this cluster?
 ------------------------------
 This blog ["Just enough configurations for Hadoop applications"](https://binyuanchen.github.io/posts/update/2017/04/01/introduction-to-arena-dev-cdh-hadoop.html) describes in details a series of examples of how Java client applications access a Hadoop cluster.
 
-Keep in mind also that with the default login user 'root' to the cmserver and cmagent containers, you can not do much useful stuff. The deployer script creates an user 'appadmin' during deployment, you can use this user (__su - appadmin__) to do everything you want on this cluster.
+Keep in mind also that with the default login (inside cmserver and cmagent conainers) user 'root' to the cmserver and cmagent containers, you can not do much useful stuff. The deployer script creates an user 'appadmin' during deployment, you can use this user (__su - appadmin__) to do everything you want on this cluster.
 
 Limitations and known issues
 ------------------------------
