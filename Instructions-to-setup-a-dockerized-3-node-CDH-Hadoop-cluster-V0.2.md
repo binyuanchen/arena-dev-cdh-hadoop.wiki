@@ -282,7 +282,7 @@ Similarly run the haveged container on host mgr2 and mgr3 and check the entropy 
 If you are creating a kerberos protected cluster, a kdc server is needed. Here we will create it on host mgr3. In tab mgr3, execute,
 
 ```bash
-docker run -d --net net1 -h kdc.net1 --name kdc -p 88:88 -p 749:749 binyuanchen/kdc:0.2
+docker run -d --net net1 -h kdc.net1 --name kdc -p 88:88 -p 749:749 binyuanchen/kdc:0.2.0
 ```
 
 ## Part 2: Deploying cm containers: cmserver, cmagent, cmproxy
