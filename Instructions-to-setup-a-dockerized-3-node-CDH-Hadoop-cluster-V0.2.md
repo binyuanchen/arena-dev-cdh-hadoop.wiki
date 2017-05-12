@@ -751,7 +751,7 @@ chmod 777 -R /data/
 Do the same for mgr2 and mgr3.
 
 ### <a name="manual2">[MANUAL-2]</a> generate a keytab for user appadmin __[KRB-ONLY]__
-If you are creating a kerberos protected cluster, to access the services inside the Hadoop cluster using user appadmin, this users needs its keytab.
+If you are creating a kerberos protected cluster, to access the services inside the Hadoop cluster using user appadmin, you need to create a keytab for this user.
 
 In tab mgr3, login to container kdc, 
 ```bash
