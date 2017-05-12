@@ -801,7 +801,7 @@ hbase shell
 grant 'appadmin', 'RWXCA'
 ```
 
-Note, above procedure works for non-kerberos protected cluster. For a kerberos protected cluster, after logging into container cmc1,
+Note, above procedure works for non-kerberos protected cluster. For a kerberos protected cluster, after logging into container cmc1,__[KRB-ONLY]__
 ```bash
 ls -rtl /var/run/cloudera-scm-agent/process/ | grep "hbase-MASTER"
 drwxr-x--x 3 hbase        hbase        400 May  6 00:12 40-hbase-MASTER
