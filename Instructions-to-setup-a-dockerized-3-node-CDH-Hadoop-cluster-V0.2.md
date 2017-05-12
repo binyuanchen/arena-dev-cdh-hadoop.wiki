@@ -781,7 +781,7 @@ docker cp kdc:/appadmin.keytab /tmp
 chmod 644 /tmp/appadmin.keytab
 ```
 
-> Tips: you may noticed that the generated appadmin.keytab file by default has file permission 600, and is owned by root. This will not be sufficient when your application start to use it while running as different users such as appadmin. So changing its permission using chmod (or you can change owner if you like) is important.
+> Tips: you may noticed that the generated appadmin.keytab file by default has file permission 600, and is owned by root. This will not be sufficient when your application start to use it while running as different users such as appadmin. So the second command above changes its permission to 644 chmod (or you can change owner if you like).
 
 ### <a name="manual3">[MANUAL-3]</a> granting user appadmin ADMIN permissions in whole HBase namespaces.
 
