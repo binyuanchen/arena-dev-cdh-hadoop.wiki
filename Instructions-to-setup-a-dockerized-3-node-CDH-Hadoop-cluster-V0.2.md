@@ -551,7 +551,7 @@ Arena-dev-cdh-hadoop provides a deployer script to create a three-node CDH Hadoo
 
 You will deploy your Hadoop cluster by picking any one of below scenarios.
 
-<a name="Step31S1">__Scenario-1__</a> __If you are deploying cluster with config_1.json__
+<a name="Step31S1">__[Scenario-1]__</a> __If you are deploying cluster with config_1.json__
 
 In tab mgr1,
 
@@ -582,7 +582,7 @@ python deployer.py \
 --app_superuser appadmin
 ```
 
-<a name="Step31S2">__Scenario-2__</a> __If you are deploying cluster with config_2.json__
+<a name="Step31S2">__[Scenario-2]__</a> __If you are deploying cluster with config_2.json__
 
 In tab mgr1,
 
@@ -613,7 +613,7 @@ python deployer.py \
 --app_superuser appadmin
 ```
 
-<a name="Step31S3">__Scenario-3__</a> __If you are deploying cluster with config_3.json__
+<a name="Step31S3">__[Scenario-3]__</a> __If you are deploying cluster with config_3.json__
 
 In tab mgr1,
 
@@ -644,7 +644,7 @@ python deployer.py \
 --app_superuser appadmin
 ```
 
-<a name="Step31S3K">__Scenario-3k__</a> __If you are deploying cluster with config_3k.json__
+<a name="Step31S3K">__[Scenario-3k]__</a> __If you are deploying cluster with config_3k.json__
 
 __[KRB-ONLY]__
 
