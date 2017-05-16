@@ -81,7 +81,7 @@ docker-machine ip mgr3
 <a name="Step13">Step 1.3</a>
 ====
 
-__Important__: Be sure to execute these 'eval' commands exactly as below in respective terminal tabs. These commands guarantee that, later, when a particular command is executed on a particular tab, it is only executed against the host that is pointed to by that tab. For example, when you issue command 'docker ps' in tab mgr, you are only listing containers running on host mgr1.
+__IMPORTANT: Be sure to execute these 'eval' commands exactly as below in respective terminal tabs. These commands guarantee that, later, when a particular command is executed on a particular tab, it is only executed against the host that is pointed to by that tab. For example, when you issue command 'docker ps' in tab mgr, you are only listing containers running on host mgr1.__
 
 In tab mh-keystore, execute,
 ```bash
