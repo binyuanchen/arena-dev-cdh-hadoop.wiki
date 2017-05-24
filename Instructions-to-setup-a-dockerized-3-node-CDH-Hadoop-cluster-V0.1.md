@@ -2,7 +2,7 @@
 Initiative
 ---
 
-This blog is for developers who work on application code that accesses CDH Hadoop system. Here we talk about how to create a three-node (yes, only 3, no more and no less) CDH Hadoop cluster running on your local Mac machine, using open source project [arena-dev-cdh-hadoop](https://github.com/binyuanchen/arena-dev-cdh-hadoop).
+This blog is for developers who work on application code that accesses CDH Hadoop system. Here we talk about how to create a three-node (yes, only 3, no more and no less) CDH Hadoop cluster running on your local Mac machine, using project [arena-dev-cdh-hadoop](https://github.com/binyuanchen/arena-dev-cdh-hadoop).
 
 Some highlight of such a cluster,
 
